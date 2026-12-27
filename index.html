@@ -33,7 +33,7 @@ function persist(){localStorage.setItem('assileResults',JSON.stringify(saved));r
 function isLanguage(id){return ['arabic','french','english'].includes(id)}
 function finalMark(id){const s=saved[id]||{};if(s.test===null||s.test===undefined)return null;if(!isLanguage(id))return s.test;return s.exam!==null&&s.exam!==undefined?(s.test+s.exam)/2:null}
 function render(){
- const card=t=>{const s=saved[t.id]||{};return '<div class="subjectCard"><b>'+t.icon+' '+t.name+'</b><div class="assessmentBtns"><button onclick="openTest(\''+t.id+'\',\'test\')">الاختبار ('+(s.test??'—')+'/10)</button>'+(isLanguage(t.id)?'<button class="exam" onclick="openTest(\''+t.id+'\',\'exam\')">الامتحان ('+(s.exam??'—')+'/10)</button>':'')+'</div></div>'};
+ const card=t=>{const s=saved[t.id]||{};return '<div class="subjectCard"><b>'+t.icon+' '+t.name+'</b><div class="assessmentBtns"><button onclick="openTest(\''+t.id+'\',\'test\')">'+(isLanguage(t.id)?'الفرض':'الاختبار')+' ('+(s.test??'—')+'/10)</button>'+(isLanguage(t.id)?'<button class="exam" onclick="openTest(\''+t.id+'\',\'exam\')">الاختبار ('+(s.exam??'—')+'/10)</button>':'')+'</div></div>'};
  $('subjects').innerHTML=tests.map(card).join('');
  $('marks').innerHTML=tests.map(t=>{const s=saved[t.id]||{},f=finalMark(t.id);return '<tr><td>'+t.name+'</td><td>'+(s.test??'—')+'</td><td>'+(s.exam??'—')+'</td><td><b>'+(f===null?'—':f.toFixed(2))+'</b></td></tr>'}).join('');
  const completed=tests.filter(t=>finalMark(t.id)!==null).length,vals=tests.map(t=>finalMark(t.id)).filter(v=>v!==null);
