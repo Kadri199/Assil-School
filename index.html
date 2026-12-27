@@ -39,7 +39,7 @@ function render(){
 }
 function openTest(id,type='test'){
  current=tests.find(t=>t.id===id);currentType=type;locked=false;activeQuestions=current.qs.map(q=>q.slice());
- if(type==='exam')activeQuestions=activeQuestions.slice(3).concat(activeQuestions.slice(0,3)).map(q=>{const opts=q[1].map((v,i)=>({v,i})),rotated=opts.slice(1).concat(opts.slice(0,1));return [q[0],rotated.map(x=>x.v),rotated.findIndex(x=>x.i===q[2]),q[3]]});
+ if(type==='exam')activeQuestions=activeQuestions.map(q=>{const opts=q[1].map((v,i)=>({v,i})),rotated=opts.slice(1).concat(opts.slice(0,1));return [q[0],rotated.map(x=>x.v),rotated.findIndex(x=>x.i===q[2]),q[3]]});
  $('testView').style.display='block';$('testTitle').textContent=(type==='exam'?'امتحان ':'اختبار ')+current.name;
  $('testIntro').textContent='أجب عن جميع الأسئلة. لكل سؤال إجابة واحدة صحيحة. العلامة من 10.';
  $('result').innerHTML='';$('submitTest').disabled=false;
